@@ -6,9 +6,7 @@ from extensions import db
 from forms import AddCourse, AdminLoginFrom, RegisterationFrom, StudentLoginFrom
 from models import Admin, Course, Enrollment, Student
 
-bp = Blueprint("routes", __name__)
-
-
+bp = Blueprint("routes", __name__)  
 def student_required(view):
     @wraps(view)
     def wrapped_view(*args, **kwargs):
