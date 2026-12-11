@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="min-h-[calc(100vh-8rem)] bg-slate-100 px-4 py-8 sm:px-6 lg:px-8">
+    <section class="mx-auto max-w-6xl">
+        <div class="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white px-6 py-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-900">Student Dashboard</h1>
+                <p class="mt-1 text-sm text-slate-500">{{ student.name }} ({{ student.email }})</p>
+            </div>
+            <div class="flex gap-3">
+                <a href="{{ url_for('routes.home') }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                    Browse Courses
+                </a>
+                <a href="{{ url_for('routes.student_register') }}" class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700">
+                    + Enroll Another
+                </a>
+                <form method="post" action="{{ url_for('routes.student_logout') }}">
+                    <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-6 grid gap-5 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p class="text-sm text-slate-500">Enrolled Courses</p>
+                <p class="mt-2 text-3xl font-bold text-slate-900">{{ enrollments|length }}</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p class="text-sm text-slate-500">Total Course Fee</p>
+                <p class="mt-2 text-3xl font-bold text-slate-900">Rs {{ '{:,.0f}'.format(total_fee) }}</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p class="text-sm text-slate-500">Latest Enrollment</p>
+                <p class="mt-2 text-xl font-bold text-indigo-600">
+                    {{ latest_enrollment.enrolled_at.strftime('%Y-%m-%d') if latest_enrollment else 'No enrollment' }}
+                </p>
+            </div>
+        </div>
+
+        <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-200 px-6 py-5">
+                <h2 class="text-lg font-bold text-slate-900">My Enrollments</h2>
+                <p class="mt-1 text-sm text-slate-500">Showing your active courses</p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Course</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Fee</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Date Enrolled</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Fee Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for enrollment in enrollments %}
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 text-sm font-semibold text-slate-900">{{ enrollment.course.title }}</td>
+                            <td class="px-6 py-4 text-sm text-slate-700">Rs {{ '{:,.0f}'.format(enrollment.fee_amount) }}</td>
+                            <td class="px-6 py-4 text-sm text-slate-600">{{ enrollment.enrolled_at.strftime('%Y-%m-%d') }}</td>
+                            <td class="px-6 py-4">
+                                <span class="rounded-full px-3 py-1 text-xs font-semibold {% if enrollment.fee_status == 'Paid' %}bg-emerald-100 text-emerald-700{% else %}bg-amber-100 text-amber-700{% endif %}">
+                                    {{ enrollment.fee_status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="px-6 py-14 text-center text-sm text-slate-500">No enrollments yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+</main>
+{% endblock %}

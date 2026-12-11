@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="flex min-h-[calc(100vh-8rem)] items-center justify-center bg-slate-100 px-4 py-12">
+    <section class="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60 sm:p-10">
+        <div class="mb-8">
+            <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Admin Console</p>
+            <h1 class="mt-2 text-3xl font-bold text-slate-900">Add a New Course</h1>
+            <p class="mt-2 text-sm text-slate-500">Publish a course for student enrollment.</p>
+        </div>
+
+        <form method="post" class="space-y-5">
+            {{ form.hidden_tag() }}
+
+            <div>
+                {{ form.tittle.label(class_="mb-2 block text-sm font-semibold text-slate-700") }}
+                {{ form.tittle(class_="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200", placeholder="Course title") }}
+                {% for error in form.tittle.errors %}
+                <p class="mt-2 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                    {{ form.duration.label(class_="mb-2 block text-sm font-semibold text-slate-700") }}
+                    {{ form.duration(class_="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200", placeholder="8 Weeks") }}
+                    {% for error in form.duration.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                <div>
+                    {{ form.fee.label(class_="mb-2 block text-sm font-semibold text-slate-700") }}
+                    {{ form.fee(class_="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200", placeholder="15000") }}
+                    {% for error in form.fee.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div>
+                {{ form.desc.label(class_="mb-2 block text-sm font-semibold text-slate-700") }}
+                {{ form.desc(class_="min-h-28 w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200", placeholder="Describe the course") }}
+                {% for error in form.desc.errors %}
+                <p class="mt-2 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <a href="{{ url_for('routes.admin') }}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Cancel</a>
+                {{ form.submit(class_="cursor-pointer rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2") }}
+            </div>
+        </form>
+    </section>
+</main>
+{% endblock %}

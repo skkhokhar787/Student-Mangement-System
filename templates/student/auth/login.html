@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<main class="flex min-h-[calc(100vh-8rem)] items-center justify-center bg-slate-100 px-4 py-12">
+    <section class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60">
+        <div class="mb-8 text-center">
+            <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Student Portal</p>
+            <h1 class="mt-2 text-3xl font-bold text-slate-900">Welcome back</h1>
+            <p class="mt-2 text-sm text-slate-500">Sign in to access your dashboard and courses.</p>
+        </div>
+
+        <form method="post" class="space-y-5">
+            {{ form.hidden_tag() }}
+
+            <div>
+                {{ form.email.label(class_="mb-2 block text-sm font-semibold text-slate-700") }}
+                {{ form.email(class_="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none
+                transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200",
+                placeholder="you@example.com") }}
+                {% for error in form.email.errors %}
+                <p class="mt-2 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div>
+                {{ form.password.label(class_="mb-2 block text-sm font-semibold text-slate-700") }}
+                {{ form.password(class_="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 outline-none
+                transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200",
+                placeholder="Enter your password") }}
+                {% for error in form.password.errors %}
+                <p class="mt-2 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class_="w-full cursor-pointer rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white
+            transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2")
+            }}
+
+            <div class="">
+                <a href="{{ url_for('routes.home') }}"
+                    class="inline-flex w-full items-center justify-center rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Back</a>
+            </div>
+
+            <p class="mt-6 text-center text-sm text-slate-500">
+               Don't have an account?
+                <a href="{{ url_for('routes.student_register') }}"
+                    class="font-semibold text-indigo-600 hover:text-indigo-700">Sign
+                    up</a>
+            </p>
+        </form>
+    </section>
+</main>
+{% endblock %}

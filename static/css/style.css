@@ -1,0 +1,17 @@
+.login-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 24rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #9ca3af;
+    border-radius: 0.375rem;
+    color: #111827;
+    caret-color: #2563eb;
+}
+
+.login-input:focus {
+    border-color: #2563eb;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 25%);
+}
