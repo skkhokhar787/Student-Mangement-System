@@ -8,7 +8,7 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
     ports:
-      - "5002:5002"
+      - "5002:5000"
     volumes:
       - student-data:/app/instance
     restart: unless-stopped
