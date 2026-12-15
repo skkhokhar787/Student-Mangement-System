@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
@@ -30,59 +29,17 @@ jobs:
   CD:
     name: Deploy to VPS
     needs: CI
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
-      - name: Configure SSH
-        env:
-          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-        run: |
-          set -e
-
-          mkdir -p "$HOME/.ssh"
-
-          if [ -z "$VPS_SSH_KEY" ]; then
-            echo "VPS_SSH_KEY is missing"
-            exit 1
-          fi
-
-          if [ -z "$VPS_HOST" ]; then
-            echo "VPS_HOST is missing"
-            exit 1
-          fi
-
-          printf '%s\n' "$VPS_SSH_KEY" > "$HOME/.ssh/deploy_key"
-
-          chmod 600 "$HOME/.ssh/deploy_key"
-
-          ssh-keyscan -H "$VPS_HOST" >> "$HOME/.ssh/known_hosts"
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Deploy Application
-        env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
         run: |
           set -e
 
-          ssh -i "$HOME/.ssh/deploy_key" \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            "$VPS_USER@$VPS_HOST" << 'EOF'
-
-            set -e
-
-            cd ~/Student-Mangement-System
-
-            echo "Pulling latest code..."
-            git pull --ff-only origin main
-
-            echo "Building and restarting Docker..."
-            sudo -n docker compose up -d --build
-
-            echo "Checking container status..."
-            sudo -n docker compose ps
-
-            echo "Deployment completed successfully!"
-
-          EOF
+          cd ~/Student-Mangement-System
+          git pull --ff-only origin main
+          sudo -n docker compose up -d --build
+          sudo -n docker compose ps
