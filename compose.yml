@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    container_name: student_mangement-system
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      ADMIN_NAME: ${ADMIN_NAME:?Set ADMIN_NAME in .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+    ports:
+      - "5002:5002"
+    volumes:
+      - student-data:/app/instance
+    restart: unless-stopped
+
+volumes:
+  student-data:

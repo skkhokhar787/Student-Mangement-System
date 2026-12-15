@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+__pycache__/
+*.py[cod]
+*.db
+instance/
+.pytest_cache/
+.vscode/

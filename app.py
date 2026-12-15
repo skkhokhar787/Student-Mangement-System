@@ -14,18 +14,24 @@ app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///students.db"
 db.init_app(app)
 
+admin_name = os.environ.get("ADMIN_NAME")
+admin_email = os.environ.get("ADMIN_EMAIL")
+admin_password = os.environ.get("ADMIN_PASSWORD")
+
+if not all((admin_name, admin_email, admin_password)):
+    raise RuntimeError(
+        "ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD must be configured"
+    )
 
 with app.app_context():
     db.create_all()
-    admin = db.session.scalar(db.select(Admin).where(Admin.email == "admin@gmail.com"))
+    admin = db.session.scalar(db.select(Admin).where(Admin.email == admin_email))
     if admin is None:
         db.session.add(
             Admin(
-                name="admin",
-                email="admin@gmail.com",
-                password_hash=generate_password_hash(
-                    os.environ.get("ADMIN_PASSWORD", "admin123")
-                ),
+                name=admin_name,
+                email=admin_email,
+                password_hash=generate_password_hash(admin_password),
             )
         )
         db.session.commit()
