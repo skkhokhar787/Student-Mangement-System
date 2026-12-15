@@ -38,25 +38,51 @@ jobs:
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           VPS_HOST: ${{ secrets.VPS_HOST }}
         run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          set -e
+
+          mkdir -p "$HOME/.ssh"
+
+          if [ -z "$VPS_SSH_KEY" ]; then
+            echo "VPS_SSH_KEY is missing"
+            exit 1
+          fi
+
+          if [ -z "$VPS_HOST" ]; then
+            echo "VPS_HOST is missing"
+            exit 1
+          fi
+
+          printf '%s\n' "$VPS_SSH_KEY" > "$HOME/.ssh/deploy_key"
+
+          chmod 600 "$HOME/.ssh/deploy_key"
+
+          ssh-keyscan -H "$VPS_HOST" >> "$HOME/.ssh/known_hosts"
 
       - name: Deploy Application
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
         run: |
-          ssh -i ~/.ssh/deploy_key \
+          set -e
+
+          ssh -i "$HOME/.ssh/deploy_key" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
             "$VPS_USER@$VPS_HOST" << 'EOF'
+
+            set -e
 
             cd ~/Student-Mangement-System
 
+            echo "Pulling latest code..."
             git pull --ff-only origin main
 
+            echo "Building and restarting Docker..."
             sudo -n docker compose up -d --build
 
+            echo "Checking container status..."
             sudo -n docker compose ps
+
+            echo "Deployment completed successfully!"
 
           EOF
